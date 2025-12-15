@@ -1,0 +1,6 @@
+@echo off
+echo Iniciando servidor del juego...
+echo Abriendo navegador...
+start http://localhost:3000
+node server.js
+pause

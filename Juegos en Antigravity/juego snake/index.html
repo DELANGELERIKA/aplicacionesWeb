@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Snake</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- UI Overlay -->
+        <div id="ui-layer" class="ui-layer">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="panel glass active">
+                <h1>SNAKE</h1>
+                <p>Use arrow keys to move</p>
+                <button id="start-btn" class="btn-primary">Start Game</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="panel glass hidden">
+                <h1>GAME OVER</h1>
+                <p>Score: <span id="final-score">0</span></p>
+                <button id="restart-btn" class="btn-secondary">Try Again</button>
+            </div>
+
+            <!-- HUD (Heads Up Display) -->
+            <div id="hud" class="hud hidden">
+                <div class="score-board">
+                    <span>Score: <b id="score">0</b></span>
+                    <span>High Score: <b id="high-score">0</b></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

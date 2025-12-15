@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronóstico del Clima</title>
+    <!-- Google Fonts for professional typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Pronostico del Clima</h1>
+            <p class="subtitle">Consulta el tiempo en cualquier ciudad</p>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <form id="search-form">
+                    <input type="text" id="city-input" placeholder="Buscar ciudad (ej. Madrid, Londres...)"
+                        autocomplete="off">
+                    <button type="submit" id="search-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
+                <div id="error-message" class="error hidden">Ciudad no encontrada. Intenta de nuevo.</div>
+            </section>
+
+            <section id="weather-display" class="hidden">
+                <div class="current-weather">
+                    <div class="weather-header">
+                        <h2 id="city-name">--</h2>
+                        <span id="current-date">--</span>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="temp-container">
+                            <span id="temperature">--</span><span class="unit">°C</span>
+                        </div>
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <span class="label">Viento</span>
+                                <span class="value" id="wind-speed">-- km/h</span>
+                            </div>
+                            <!-- Humidity is not directly in 'current_weather' of Open-Meteo simple endpoint without extra params, 
+                                 but often requested. We will use what's available or fetching extra params if needed. 
+                                 For simple Open-Meteo, windspeed, winddirection, temperature and weathercode are standard.
+                            -->
+                            <div class="detail-item">
+                                <span class="label">Condición</span>
+                                <span class="value" id="weather-description">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3>Pronóstico próximos días</h3>
+                    <div id="forecast-grid" class="forecast-grid">
+                        <!-- Forecast items will be injected here JS -->
+                    </div>
+                </div>
+            </section>
+
+            <div id="loader" class="loader hidden"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
